@@ -1,108 +1,123 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pandalı Sürpriz Kutu</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body { min-height: 100dvh; background: #0e0e12; color: #ffd6e7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .app { width: 100%; max-width: 390px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    .gift-btn { background: none; border: none; cursor: pointer; padding: 16px; touch-action: manipulation; }
-    .gift-btn:active { transform: scale(0.95); }
-    .gift-box { position: relative; width: 210px; height: 170px; margin-top: 38px; background: #f4a6c1; border: 4px solid #ec85aa; border-radius: 14px; box-shadow: 0 18px 40px rgba(244, 166, 193, 0.22); pointer-events: none; }
-    .gift-box::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 28px; transform: translateX(-50%); background: #ffd6e7; }
-    .gift-box::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 26px; transform: translateY(-50%); background: #ffd6e7; }
-    .gift-lid { position: absolute; top: -34px; left: -12px; right: -12px; height: 40px; background: #ec85aa; border: 3px solid #d4668e; border-radius: 10px; z-index: 2; }
-    .gift-lid::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 28px; transform: translateX(-50%); background: #ffd6e7; }
-    .bow { position: absolute; top: -62px; left: 50%; transform: translateX(-50%); width: 96px; height: 36px; z-index: 3; }
-    .bow::before, .bow::after { content: ""; position: absolute; width: 44px; height: 30px; background: #ffd6e7; border: 3px solid #ec85aa; border-radius: 50% 50% 45% 45%; }
-    .bow::before { left: 2px; transform: rotate(-16deg); }
-    .bow::after { right: 2px; transform: rotate(16deg); }
-    .note-card { position: relative; width: 100%; min-height: 295px; background: #ffeef5; border: 4px solid #ec85aa; border-radius: 20px; padding: 34px 26px 28px; color: #2b1e24; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; box-shadow: 0 18px 40px rgba(236, 133, 170, 0.25); }
-    .note-card.active { display: flex; }
-    .daisy { position: absolute; width: 34px; height: 34px; pointer-events: none; }
-    .daisy.tl { top: 10px; left: 10px; }
-    .daisy.tr { top: 10px; right: 10px; }
-    .daisy.bl { bottom: 10px; left: 10px; }
-    .daisy.br { bottom: 10px; right: 10px; }
-    .question { font-size: 1.35rem; font-weight: 800; line-height: 1.3; max-width: 250px; }
-    .step { font-size: 0.82rem; font-weight: 700; color: #a94f72; }
-    .feedback { min-height: 26px; font-size: 1rem; font-weight: 700; line-height: 1.4; padding: 0 6px; cursor: pointer; }
-    .feedback.warn { color: #ff6b9d; }
-    .actions { display: none; gap: 12px; width: 100%; justify-content: center; }
-    .actions.active { display: flex; }
-    .btn { border: none; border-radius: 12px; padding: 12px 24px; font-size: 1rem; font-weight: 800; cursor: pointer; min-width: 112px; touch-action: manipulation; }
-    .btn:active { transform: scale(0.96); }
-    .btn-yes { background: #ec85aa; color: #1b1015; }
-    .btn-no { background: #262028; color: #ffd6e7; border: 2px solid #59414d; }
-    .btn-next { display: none; background: #ffd6e7; color: #1b1015; }
-    .btn-next.active { display: inline-block; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sincaplı Sürpriz Kutu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;background:linear-gradient(160deg,#ffd6e4,#f9b8cf);color:#4a1525;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.app{width:100%;max-width:390px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.gift-btn{background:none;border:none;cursor:pointer;padding:16px;touch-action:manipulation}
+.gift-btn:active{transform:scale(.95)}
+.gift-box{position:relative;width:210px;height:170px;margin-top:38px;background:#fff;border:4px solid #d62839;border-radius:14px;box-shadow:0 18px 36px rgba(185,28,44,.2);pointer-events:none}
+.gift-box:before,.lid:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;transform:translateX(-50%);background:#d62839}
+.gift-box:after{content:"";position:absolute;left:0;right:0;top:50%;height:26px;transform:translateY(-50%);background:#d62839}
+.lid{position:absolute;top:-34px;left:-12px;right:-12px;height:40px;background:#fff;border:3px solid #d62839;border-radius:10px;z-index:2}
+.bow{position:absolute;top:-62px;left:50%;transform:translateX(-50%);width:96px;height:36px;z-index:3}
+.bow:before,.bow:after{content:"";position:absolute;width:44px;height:30px;background:#d62839;border:3px solid #9e1b28;border-radius:50% 50% 45% 45%}
+.bow:before{left:2px;transform:rotate(-16deg)}
+.bow:after{right:2px;transform:rotate(16deg)}
+.card{position:relative;width:100%;min-height:300px;background:#fff9fb;border:4px solid #d62839;border-radius:20px;padding:38px 28px 28px;color:#3d1220;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 18px 38px rgba(185,28,44,.18)}
+.card.on{display:flex}
+.rose{position:absolute;font-size:24px;line-height:1;pointer-events:none}
+.tl{top:10px;left:12px}.tr{top:10px;right:12px}.bl{bottom:10px;left:12px}.br{bottom:10px;right:12px}
+.step{font-size:13px;font-weight:700;color:#b52336}
+.q{font-size:21px;font-weight:800;line-height:1.3;max-width:255px}
+.btitle{font-size:22px;font-weight:900;color:#b51f33;line-height:1.3}
+.fb{min-height:26px;font-size:16px;font-weight:800;line-height:1.4;padding:0 8px;color:#5c192d}
+.fb.warn{color:#b8142c}
+.acts{display:none;gap:12px;width:100%;justify-content:center}
+.acts.on{display:flex}
+.btn{border:none;border-radius:12px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;min-width:114px;touch-action:manipulation}
+.btn:active{transform:scale(.96)}
+.yes{background:#d62839;color:#fff}
+.no{background:#fff;color:#b8142c;border:2px solid #d62839}
+</style>
 </head>
 <body>
-  <main class="app">
-    <button type="button" id="giftBtn" class="gift-btn" onclick="sonrakiNot()" aria-label="Hediye kutusunu aç"><div class="gift-box"><div class="bow"></div><div class="gift-lid"></div></div></button>
-    <section id="noteCard" class="note-card" aria-live="polite">
-      <svg class="daisy tl" viewBox="0 0 40 40"><g fill="#fff" stroke="#f0cfe0" stroke-width="1"><circle cx="20" cy="9" r="6"/><circle cx="20" cy="31" r="6"/><circle cx="9" cy="20" r="6"/><circle cx="31" cy="20" r="6"/><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><circle cx="12" cy="28" r="6"/><circle cx="28" cy="28" r="6"/></g><circle cx="20" cy="20" r="6" fill="#ffd24c"/></svg>
-      <svg class="daisy tr" viewBox="0 0 40 40"><g fill="#fff" stroke="#f0cfe0" stroke-width="1"><circle cx="20" cy="9" r="6"/><circle cx="20" cy="31" r="6"/><circle cx="9" cy="20" r="6"/><circle cx="31" cy="20" r="6"/><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><circle cx="12" cy="28" r="6"/><circle cx="28" cy="28" r="6"/></g><circle cx="20" cy="20" r="6" fill="#ffd24c"/></svg>
-      <svg class="daisy bl" viewBox="0 0 40 40"><g fill="#fff" stroke="#f0cfe0" stroke-width="1"><circle cx="20" cy="9" r="6"/><circle cx="20" cy="31" r="6"/><circle cx="9" cy="20" r="6"/><circle cx="31" cy="20" r="6"/><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><circle cx="12" cy="28" r="6"/><circle cx="28" cy="28" r="6"/></g><circle cx="20" cy="20" r="6" fill="#ffd24c"/></svg>
-      <svg class="daisy br" viewBox="0 0 40 40"><g fill="#fff" stroke="#f0cfe0" stroke-width="1"><circle cx="20" cy="9" r="6"/><circle cx="20" cy="31" r="6"/><circle cx="9" cy="20" r="6"/><circle cx="31" cy="20" r="6"/><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><circle cx="12" cy="28" r="6"/><circle cx="28" cy="28" r="6"/></g><circle cx="20" cy="20" r="6" fill="#ffd24c"/></svg>
-      <svg width="86" height="78" viewBox="0 0 100 90"><circle cx="24" cy="22" r="14" fill="#1e1e22"/><circle cx="76" cy="22" r="14" fill="#1e1e22"/><ellipse cx="50" cy="49" rx="34" ry="30" fill="#fff" stroke="#2b1e24" stroke-width="3"/><ellipse cx="36" cy="46" rx="9" ry="10" transform="rotate(-12 36 46)" fill="#1e1e22"/><ellipse cx="64" cy="46" rx="9" ry="10" transform="rotate(12 64 46)" fill="#1e1e22"/><circle cx="37" cy="44" r="3" fill="#fff"/><circle cx="63" cy="44" r="3" fill="#fff"/><ellipse cx="26" cy="58" rx="6" ry="3.5" fill="#f9b4cc"/><ellipse cx="74" cy="58" rx="6" ry="3.5" fill="#f9b4cc"/><ellipse cx="50" cy="54" rx="5" ry="3.5" fill="#1e1e22"/><path d="M42 61 Q50 69 58 61" fill="none" stroke="#1e1e22" stroke-width="2.6" stroke-linecap="round"/></svg>
-      <div id="stepText" class="step">1 / 4</div>
-      <h1 id="questionText" class="question">Günaydın!</h1>
-    </section>
-    <p id="feedback" class="feedback" onclick="if (indeks === -1) sonrakiNot()">Başlamak için pembe hediye kutusuna dokun!</p>
-    <div id="actions" class="actions">
-      <button type="button" id="yesBtn" class="btn btn-yes" onclick="evetSec()">Evet</button>
-      <button type="button" id="noBtn" class="btn btn-no" onclick="hayirSec()">Hayır</button>
-    </div>
-    <button type="button" id="nextBtn" class="btn btn-next" onclick="sonrakiNot()">Sonraki Not</button>
-  </main>
-  <script>
-    var notlar = [
-      { soru: "Günaydın!", evet: "Harika! Bugün çok güzel geçsin 🐼🌼", hayir: "O zaman çabuk uyan, yüzünü yıka!" },
-      { soru: "Kahvaltını yaptın mı?", evet: "Afiyet olsun, süpersin! 🐼🌼", hayir: "O zaman çabuk yap, aç kalma!" },
-      { soru: "İlacını içtin mi?", evet: "Aferin sana, dikkat et kendine! 🐼🌼", hayir: "O zaman çabuk iç, sakın aksatma!" },
-      { soru: "Okula gittin mi?", evet: "İyi dersler, kolay gelsin! 🐼🌼", hayir: "O zaman çabuk hazırlan, geç kalma!" }
-    ];
-    var indeks = -1;
-    function sonrakiNot() {
-      var giftBtn = document.getElementById("giftBtn");
-      var noteCard = document.getElementById("noteCard");
-      var feedback = document.getElementById("feedback");
-      var actions = document.getElementById("actions");
-      var nextBtn = document.getElementById("nextBtn");
-      nextBtn.classList.remove("active");
-      feedback.classList.remove("warn");
-      indeks = indeks + 1;
-      if (indeks >= notlar.length) {
-        indeks = -1;
-        noteCard.classList.remove("active");
-        actions.classList.remove("active");
-        giftBtn.style.display = "inline-block";
-        feedback.textContent = "Tüm notlar bitti! Tekrar açmak için kutuya dokun.";
-        return;
-      }
-      giftBtn.style.display = "none";
-      noteCard.classList.add("active");
-      document.getElementById("stepText").textContent = (indeks + 1) + " / " + notlar.length;
-      document.getElementById("questionText").textContent = notlar[indeks].soru;
-      feedback.textContent = "Cevabını seç:";
-      actions.classList.add("active");
-    }
-    function evetSec() {
-      var feedback = document.getElementById("feedback");
-      feedback.classList.remove("warn");
-      feedback.textContent = notlar[indeks].evet;
-      document.getElementById("nextBtn").classList.add("active");
-    }
-    function hayirSec() {
-      var feedback = document.getElementById("feedback");
-      feedback.classList.add("warn");
-      feedback.textContent = notlar[indeks].hayir;
-      document.getElementById("nextBtn").classList.add("active");
-    }
-  </script>
+<main class="app">
+  <button type="button" id="gift" class="gift-btn" onclick="baslat()" aria-label="Kutuyu aç">
+    <div class="gift-box"><div class="bow"></div><div class="lid"></div></div>
+  </button>
+  <section id="note" class="card" aria-live="polite">
+    <span class="rose tl">🌹</span><span class="rose tr">🌹</span>
+    <span class="rose bl">🌹</span><span class="rose br">🌹</span>
+    <svg width="104" height="88" viewBox="0 0 120 96">
+      <path d="M82 72Q114 68 112 34Q110 10 88 18Q76 24 84 40Q92 54 74 62" fill="#b85c28" stroke="#5a2910" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="42" cy="22" rx="8" ry="12" transform="rotate(-12 42 22)" fill="#c96a32" stroke="#5a2910" stroke-width="2.5"/>
+      <ellipse cx="68" cy="22" rx="8" ry="12" transform="rotate(12 68 22)" fill="#c96a32" stroke="#5a2910" stroke-width="2.5"/>
+      <ellipse cx="55" cy="68" rx="22" ry="19" fill="#c96a32" stroke="#5a2910" stroke-width="2.5"/>
+      <ellipse cx="55" cy="71" rx="13" ry="13" fill="#f7e2c8"/>
+      <ellipse cx="55" cy="44" rx="25" ry="21" fill="#c96a32" stroke="#5a2910" stroke-width="2.5"/>
+      <ellipse cx="38" cy="49" rx="9" ry="7" fill="#f7e2c8"/>
+      <ellipse cx="72" cy="49" rx="9" ry="7" fill="#f7e2c8"/>
+      <circle cx="45" cy="40" r="4" fill="#2b160d"/>
+      <circle cx="65" cy="40" r="4" fill="#2b160d"/>
+      <circle cx="46.2" cy="38.8" r="1.4" fill="#fff"/>
+      <circle cx="66.2" cy="38.8" r="1.4" fill="#fff"/>
+      <ellipse cx="55" cy="47" rx="4.2" ry="3" fill="#3a1c10"/>
+      <path d="M49 52Q55 57 61 52" fill="none" stroke="#3a1c10" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="52" y="54" width="6" height="4.5" rx="1" fill="#fff" stroke="#3a1c10" stroke-width="1"/>
+    </svg>
+    <div id="step" class="step">1 / 6</div>
+    <h1 id="q" class="q">Günaydınn gülümmm</h1>
+  </section>
+  <section id="bouquet" class="card" aria-live="polite">
+    <h2 class="btitle">O zaman bunu hakettin sen</h2>
+    <div style="font-size:38px;line-height:1.15;letter-spacing:2px">🌼🌼🌼<br>🌼🌼🌼🌼<br>💐</div>
+    <button type="button" class="btn yes" onclick="sifirla()">Tekrar Aç</button>
+  </section>
+  <p id="fb" class="fb">Başlamak için beyaz hediye kutusuna dokun!</p>
+  <div id="acts" class="acts">
+    <button type="button" class="btn yes" onclick="evetSec()">Evet</button>
+    <button type="button" class="btn no" onclick="hayirSec()">Hayır</button>
+  </div>
+</main>
+<script>
+var notlar=[
+  {s:"Günaydınn gülümmm",h:"O zaman çabuk uyan, yüzünü yıka da Evet'e bas!"},
+  {s:"Bugün kendini iyi hissediyor musun?",h:"O zaman biraz dinlen, derin nefes al ve iyi olunca Evet'e bas!"},
+  {s:"Kahvaltını yaptın mı?",h:"O zaman çabuk yap, aç kalma!"},
+  {s:"İlacını içtin mi?",h:"O zaman çabuk iç, sakın aksatma!"},
+  {s:"Suyunu içtin mi?",h:"O zaman hemen bir bardak su iç!"},
+  {s:"Okula gittin mi?",h:"O zaman çabuk hazırlan, geç kalma!"}
+],i=-1;
+function goster(){
+  var fb=document.getElementById("fb");
+  fb.classList.remove("warn");
+  if(i>=notlar.length){
+    document.getElementById("note").classList.remove("on");
+    document.getElementById("acts").classList.remove("on");
+    document.getElementById("bouquet").classList.add("on");
+    fb.textContent="";
+    return;
+  }
+  document.getElementById("gift").style.display="none";
+  document.getElementById("bouquet").classList.remove("on");
+  document.getElementById("note").classList.add("on");
+  document.getElementById("acts").classList.add("on");
+  document.getElementById("step").textContent=(i+1)+" / "+notlar.length;
+  document.getElementById("q").textContent=notlar[i].s;
+  fb.textContent="Cevabını seç:";
+}
+function baslat(){i=0;goster()}
+function evetSec(){i++;goster()}
+function hayirSec(){
+  var fb=document.getElementById("fb");
+  fb.classList.add("warn");
+  fb.textContent=notlar[i].h;
+}
+function sifirla(){
+  i=-1;
+  document.getElementById("bouquet").classList.remove("on");
+  document.getElementById("note").classList.remove("on");
+  document.getElementById("acts").classList.remove("on");
+  document.getElementById("gift").style.display="inline-block";
+  var fb=document.getElementById("fb");
+  fb.classList.remove("warn");
+  fb.textContent="Başlamak için beyaz hediye kutusuna dokun!";
+}
+</script>
 </body>
 </html>
