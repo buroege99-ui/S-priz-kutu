@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sincaplı Sürpriz Kutu</title>
+<title>Sürpriz Kutu</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{min-height:100dvh;background:linear-gradient(160deg,#ffd6e4,#f9b8cf);color:#4a1525;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -18,10 +18,13 @@ body{min-height:100dvh;background:linear-gradient(160deg,#ffd6e4,#f9b8cf);color:
 .bow:before,.bow:after{content:"";position:absolute;width:44px;height:30px;background:#d62839;border:3px solid #9e1b28;border-radius:50% 50% 45% 45%}
 .bow:before{left:2px;transform:rotate(-16deg)}
 .bow:after{right:2px;transform:rotate(16deg)}
-.card{position:relative;width:100%;min-height:300px;background:#fff9fb;border:4px solid #d62839;border-radius:20px;padding:38px 24px 26px;color:#3d1220;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 18px 38px rgba(185,28,44,.18)}
+.card{position:relative;width:100%;min-height:310px;background:#fff9fb;border:4px solid #d62839;border-radius:20px;padding:38px 24px 26px;color:#3d1220;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 18px 38px rgba(185,28,44,.18)}
 .card.on{display:flex}
 .crn{position:absolute;font-size:23px;line-height:1;pointer-events:none}
 .tl{top:10px;left:12px}.tr{top:10px;right:12px}.bl{bottom:10px;left:12px}.br{bottom:10px;right:12px}
+.crop{width:156px;height:156px;overflow:hidden;border-radius:16px;border:3px solid #d62839;background:#f7dce6}
+.crop-end{width:100%;max-width:290px;aspect-ratio:1/1;overflow:hidden;border-radius:16px;border:3px solid #d62839;background:#f7dce6}
+.crop img,.crop-end img{width:100%;height:100%;object-fit:cover;object-position:44% 44%;transform:scale(1.22)}
 .step{font-size:13px;font-weight:700;color:#b52336}
 .q{font-size:21px;font-weight:800;line-height:1.3;max-width:255px}
 .btitle{font-size:22px;font-weight:900;color:#b51f33;line-height:1.3}
@@ -43,29 +46,13 @@ body{min-height:100dvh;background:linear-gradient(160deg,#ffd6e4,#f9b8cf);color:
   <section id="note" class="card" aria-live="polite">
     <span class="crn tl">❤️‍🩹</span><span class="crn tr">❤️‍🩹</span>
     <span class="crn bl">❤️‍🩹</span><span class="crn br">❤️‍🩹</span>
-    <svg width="104" height="88" viewBox="0 0 120 96">
-      <path d="M82 72Q114 68 112 34Q110 10 88 18Q76 24 84 40Q92 54 74 62" fill="#b85c28" stroke="#5a2910" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="42" cy="22" rx="8" ry="12" transform="rotate(-12 42 22)" fill="#c96a32" stroke="#5a2910" stroke-width="2.5"/>
-      <ellipse cx="68" cy="22" rx="8" ry="12" transform="rotate(12 68 22)" fill="#c96a32" stroke="#5a2910" stroke-width="2.5"/>
-      <ellipse cx="55" cy="68" rx="22" ry="19" fill="#c96a32" stroke="#5a2910" stroke-width="2.5"/>
-      <ellipse cx="55" cy="71" rx="13" ry="13" fill="#f7e2c8"/>
-      <ellipse cx="55" cy="44" rx="25" ry="21" fill="#c96a32" stroke="#5a2910" stroke-width="2.5"/>
-      <ellipse cx="38" cy="49" rx="9" ry="7" fill="#f7e2c8"/>
-      <ellipse cx="72" cy="49" rx="9" ry="7" fill="#f7e2c8"/>
-      <circle cx="45" cy="40" r="4" fill="#2b160d"/>
-      <circle cx="65" cy="40" r="4" fill="#2b160d"/>
-      <circle cx="46.2" cy="38.8" r="1.4" fill="#fff"/>
-      <circle cx="66.2" cy="38.8" r="1.4" fill="#fff"/>
-      <ellipse cx="55" cy="47" rx="4.2" ry="3" fill="#3a1c10"/>
-      <path d="M49 52Q55 57 61 52" fill="none" stroke="#3a1c10" stroke-width="2.2" stroke-linecap="round"/>
-      <rect x="52" y="54" width="6" height="4.5" rx="1" fill="#fff" stroke="#3a1c10" stroke-width="1"/>
-    </svg>
+    <div class="crop"><img src="IMG_9613.jpeg" alt="Karakter"></div>
     <div id="step" class="step">1 / 6</div>
     <h1 id="q" class="q">Günaydınn gülümmm</h1>
   </section>
-  <section id="bouquet" class="card" aria-live="polite">
-    <h2 class="btitle">O zaman bunu hakettin sen</h2>
-    <canvas id="bq" width="260" height="270" style="width:230px;height:239px"></canvas>
+  <section id="final" class="card" aria-live="polite">
+    <h2 class="btitle">O zaman hazırsan bana yazabilirsin</h2>
+    <div class="crop-end"><img src="IMG_9614.jpeg" alt="İki karakter"></div>
     <button type="button" class="btn yes" onclick="sifirla()">Tekrar Aç</button>
   </section>
   <p id="fb" class="fb">Başlamak için beyaz hediye kutusuna dokun!</p>
@@ -83,56 +70,18 @@ var notlar=[
   {s:"Suyunu içtin mi?",h:"O zaman hemen bir bardak su iç!"},
   {s:"Okula gittin mi?",h:"O zaman çabuk hazırlan, geç kalma!"}
 ],i=-1;
-function buketCiz(){
-  var c=document.getElementById("bq"),g=c.getContext("2d");
-  g.clearRect(0,0,260,270);
-  g.fillStyle="#8a5a36";
-  g.beginPath();g.moveTo(22,112);g.lineTo(130,86);g.lineTo(238,112);g.lineTo(156,162);g.lineTo(104,162);g.closePath();g.fill();
-  for(var a=0;a<42;a++){
-    var t=-2.85+a*0.062,len=54+(a%5)*11;
-    g.strokeStyle=a%2?"#234729":"#35633a";g.lineWidth=2.2;
-    g.beginPath();g.moveTo(130+Math.cos(t)*56,112+Math.sin(t)*30);
-    g.quadraticCurveTo(130+Math.cos(t)*95,112+Math.sin(t)*64,130+Math.cos(t)*(56+len),112+Math.sin(t)*(32+len*0.8));g.stroke();
-  }
-  var fl=[[130,38,20],[96,46,19],[164,46,19],[68,66,18],[192,66,18],[114,62,21],[148,62,21],[82,86,19],[178,86,19],[128,84,22],[54,94,17],[206,94,17],[102,102,21],[158,102,21],[76,112,18],[184,112,18],[130,114,22],[112,126,18],[150,126,18]];
-  fl.forEach(function(p,idx){
-    var x=p[0],y=p[1],r=p[2],n=16;
-    for(var k=0;k<n*2;k++){
-      var ang=k*Math.PI/n+idx*0.2,pr=r*(k%2?0.86:1.03);
-      g.save();g.translate(x,y);g.rotate(ang);
-      g.fillStyle=k%2?"#ecefe6":"#ffffff";g.strokeStyle="#cfd5c7";g.lineWidth=0.6;
-      g.beginPath();g.ellipse(pr*0.56,0,pr*0.48,pr*0.17,0,0,6.283);g.fill();g.stroke();
-      g.restore();
-    }
-    var rg=g.createRadialGradient(x-1,y-1,1,x,y,r*0.28);
-    rg.addColorStop(0,"#d6df52");rg.addColorStop(1,"#7f9624");
-    g.fillStyle=rg;g.beginPath();g.arc(x,y,r*0.26,0,6.283);g.fill();
-  });
-  var kg=g.createLinearGradient(88,150,172,262);
-  kg.addColorStop(0,"#c69768");kg.addColorStop(0.5,"#b38252");kg.addColorStop(1,"#93653b");
-  g.fillStyle=kg;
-  g.beginPath();g.moveTo(22,112);g.quadraticCurveTo(64,142,102,158);g.lineTo(158,158);g.quadraticCurveTo(196,142,238,112);g.lineTo(198,150);g.lineTo(158,162);g.lineTo(170,256);g.quadraticCurveTo(130,268,90,256);g.lineTo(102,162);g.lineTo(62,150);g.closePath();g.fill();
-  g.strokeStyle="rgba(78,48,24,.28)";g.lineWidth=1.1;
-  for(var s=96;s<=164;s+=5){g.beginPath();g.moveTo(s,164);g.quadraticCurveTo(s+((s%10)-5)*0.6,210,s-2,256);g.stroke()}
-  g.fillStyle="#6c7538";g.fillRect(100,156,60,11);
-  g.beginPath();g.moveTo(126,166);g.lineTo(118,224);g.lineTo(132,216);g.lineTo(135,166);g.closePath();g.fill();
-  g.fillStyle="#f4f3ec";
-  g.beginPath();g.moveTo(130,164);g.quadraticCurveTo(106,174,108,188);g.quadraticCurveTo(118,182,128,168);g.closePath();g.fill();
-  g.beginPath();g.moveTo(132,165);g.lineTo(148,204);g.lineTo(158,196);g.lineTo(138,164);g.closePath();g.fill();
-}
 function goster(){
   var fb=document.getElementById("fb");
   fb.classList.remove("warn");
   if(i>=notlar.length){
     document.getElementById("note").classList.remove("on");
     document.getElementById("acts").classList.remove("on");
-    document.getElementById("bouquet").classList.add("on");
-    buketCiz();
+    document.getElementById("final").classList.add("on");
     fb.textContent="";
     return;
   }
   document.getElementById("gift").style.display="none";
-  document.getElementById("bouquet").classList.remove("on");
+  document.getElementById("final").classList.remove("on");
   document.getElementById("note").classList.add("on");
   document.getElementById("acts").classList.add("on");
   document.getElementById("step").textContent=(i+1)+" / "+notlar.length;
@@ -148,7 +97,7 @@ function hayirSec(){
 }
 function sifirla(){
   i=-1;
-  document.getElementById("bouquet").classList.remove("on");
+  document.getElementById("final").classList.remove("on");
   document.getElementById("note").classList.remove("on");
   document.getElementById("acts").classList.remove("on");
   document.getElementById("gift").style.display="inline-block";
