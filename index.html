@@ -3,108 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sürpriz Kutu</title>
+<title>Kapandı</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{min-height:100dvh;background:linear-gradient(160deg,#ffd6e4,#f9b8cf);color:#4a1525;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-.app{width:100%;max-width:390px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
-.gift-btn{background:none;border:none;cursor:pointer;padding:16px;touch-action:manipulation}
-.gift-btn:active{transform:scale(.95)}
-.gift-box{position:relative;width:210px;height:170px;margin-top:38px;background:#fff;border:4px solid #d62839;border-radius:14px;box-shadow:0 18px 36px rgba(185,28,44,.2);pointer-events:none}
-.gift-box:before,.lid:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;transform:translateX(-50%);background:#d62839}
-.gift-box:after{content:"";position:absolute;left:0;right:0;top:50%;height:26px;transform:translateY(-50%);background:#d62839}
-.lid{position:absolute;top:-34px;left:-12px;right:-12px;height:40px;background:#fff;border:3px solid #d62839;border-radius:10px;z-index:2}
-.bow{position:absolute;top:-62px;left:50%;transform:translateX(-50%);width:96px;height:36px;z-index:3}
-.bow:before,.bow:after{content:"";position:absolute;width:44px;height:30px;background:#d62839;border:3px solid #9e1b28;border-radius:50% 50% 45% 45%}
-.bow:before{left:2px;transform:rotate(-16deg)}
-.bow:after{right:2px;transform:rotate(16deg)}
-.card{position:relative;width:100%;min-height:310px;background:#fff9fb;border:4px solid #d62839;border-radius:20px;padding:38px 24px 26px;color:#3d1220;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 18px 38px rgba(185,28,44,.18)}
-.card.on{display:flex}
-.crn{position:absolute;font-size:23px;line-height:1;pointer-events:none}
-.tl{top:10px;left:12px}.tr{top:10px;right:12px}.bl{bottom:10px;left:12px}.br{bottom:10px;right:12px}
-.crop{width:156px;height:156px;overflow:hidden;border-radius:16px;border:3px solid #d62839;background:#f7dce6}
-.crop-end{width:100%;max-width:290px;aspect-ratio:1/1;overflow:hidden;border-radius:16px;border:3px solid #d62839;background:#f7dce6}
-.crop img,.crop-end img{width:100%;height:100%;object-fit:cover;object-position:44% 44%;transform:scale(1.22)}
-.step{font-size:13px;font-weight:700;color:#b52336}
-.q{font-size:21px;font-weight:800;line-height:1.3;max-width:255px}
-.btitle{font-size:22px;font-weight:900;color:#b51f33;line-height:1.3}
-.fb{min-height:26px;font-size:16px;font-weight:800;line-height:1.4;padding:0 8px;color:#5c192d}
-.fb.warn{color:#b8142c}
-.acts{display:none;gap:12px;width:100%;justify-content:center}
-.acts.on{display:flex}
-.btn{border:none;border-radius:12px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;min-width:114px;touch-action:manipulation}
-.btn:active{transform:scale(.96)}
-.yes{background:#d62839;color:#fff}
-.no{background:#fff;color:#b8142c;border:2px solid #d62839}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#111114;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px}
+.kutu{width:100%;max-width:320px;line-height:1.65;font-size:15.5px}
+p{margin:0 0 12px}
+.son{color:#a1a1aa;margin:0}
 </style>
 </head>
 <body>
-<main class="app">
-  <button type="button" id="gift" class="gift-btn" onclick="baslat()" aria-label="Kutuyu aç">
-    <div class="gift-box"><div class="bow"></div><div class="lid"></div></div>
-  </button>
-  <section id="note" class="card" aria-live="polite">
-    <span class="crn tl">❤️‍🩹</span><span class="crn tr">❤️‍🩹</span>
-    <span class="crn bl">❤️‍🩹</span><span class="crn br">❤️‍🩹</span>
-    <div class="crop"><img src="IMG_9613.jpeg" alt="Karakter"></div>
-    <div id="step" class="step">1 / 6</div>
-    <h1 id="q" class="q">Günaydınn gülümmm</h1>
-  </section>
-  <section id="final" class="card" aria-live="polite">
-    <h2 class="btitle">O zaman hazırsan bana yazabilirsin</h2>
-    <div class="crop-end"><img src="IMG_9614.jpeg" alt="İki karakter"></div>
-    <button type="button" class="btn yes" onclick="sifirla()">Tekrar Aç</button>
-  </section>
-  <p id="fb" class="fb">Başlamak için beyaz hediye kutusuna dokun!</p>
-  <div id="acts" class="acts">
-    <button type="button" class="btn yes" onclick="evetSec()">Evet</button>
-    <button type="button" class="btn no" onclick="hayirSec()">Hayır</button>
-  </div>
-</main>
-<script>
-var notlar=[
-  {s:"Günaydınn gülümmm",h:"O zaman çabuk uyan, yüzünü yıka da Evet'e bas!"},
-  {s:"Bugün kendini iyi hissediyor musun?",h:"O zaman biraz dinlen, derin nefes al ve iyi olunca Evet'e bas!"},
-  {s:"Kahvaltını yaptın mı?",h:"O zaman çabuk yap, aç kalma!"},
-  {s:"İlacını içtin mi?",h:"O zaman çabuk iç, sakın aksatma!"},
-  {s:"Suyunu içtin mi?",h:"O zaman hemen bir bardak su iç!"},
-  {s:"Okula gittin mi?",h:"O zaman çabuk hazırlan, geç kalma!"}
-],i=-1;
-function goster(){
-  var fb=document.getElementById("fb");
-  fb.classList.remove("warn");
-  if(i>=notlar.length){
-    document.getElementById("note").classList.remove("on");
-    document.getElementById("acts").classList.remove("on");
-    document.getElementById("final").classList.add("on");
-    fb.textContent="";
-    return;
-  }
-  document.getElementById("gift").style.display="none";
-  document.getElementById("final").classList.remove("on");
-  document.getElementById("note").classList.add("on");
-  document.getElementById("acts").classList.add("on");
-  document.getElementById("step").textContent=(i+1)+" / "+notlar.length;
-  document.getElementById("q").textContent=notlar[i].s;
-  fb.textContent="Cevabını seç:";
-}
-function baslat(){i=0;goster()}
-function evetSec(){i++;goster()}
-function hayirSec(){
-  var fb=document.getElementById("fb");
-  fb.classList.add("warn");
-  fb.textContent=notlar[i].h;
-}
-function sifirla(){
-  i=-1;
-  document.getElementById("final").classList.remove("on");
-  document.getElementById("note").classList.remove("on");
-  document.getElementById("acts").classList.remove("on");
-  document.getElementById("gift").style.display="inline-block";
-  var fb=document.getElementById("fb");
-  fb.classList.remove("warn");
-  fb.textContent="Başlamak için beyaz hediye kutusuna dokun!";
-}
-</script>
+<div class="kutu">
+<p>Gülbahar, bunu o gün özenip yapmıştım, açık bırakmak içime sinmedi.</p>
+<p class="son">Kapattım. Kendine iyi bak.</p>
+</div>
 </body>
 </html>
